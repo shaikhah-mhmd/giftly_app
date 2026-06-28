@@ -157,13 +157,13 @@ Widget _buildHomePage() {
 
           _buildInputField(
             "Enter your age ",
-           nameController,
+           ageController,
            ),
           SizedBox(height:20),
 
           _buildInputField(
             "Enter your budget ",
-           nameController,
+           budgetController,
            ),
           SizedBox(height:20),
 
