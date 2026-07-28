@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String
+  email     String     @unique
+  password  String
+  occasions Occasion[]
+  favorites Favorite[]
+  createdAt DateTime   @default(now())
+}
+
+model Occasion {
+  id        Int      @id @default(autoincrement())
+  name      String
+  date      DateTime
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  reminders Reminder[]
+}
+
+model Reminder {
+  id         Int      @id @default(autoincrement())
+  date       DateTime
+  message    String
+  occasion   Occasion @relation(fields: [occasionId], references: [id])
+  occasionId Int
+}
+
+model Recipient {
+  id        Int        @id @default(autoincrement())
+  name      String
+  age       Int
+  interests String
+  favorites Favorite[]
+}
+
+model Favorite {
+  id          Int       @id @default(autoincrement())
+  user        User      @relation(fields: [userId], references: [id])
+  userId      Int
+  recipient   Recipient @relation(fields: [recipientId], references: [id])
+  recipientId Int
+}
+
+model Gift {
+  id           Int    @id @default(autoincrement())
+  name         String
+  price        Float
+  category     String
+  purchaseLink String
+  store        Store  @relation(fields: [storeId], references: [id])
+  storeId      Int
+}
+
+model Store {
+  id       Int    @id @default(autoincrement())
+  name     String
+  location String
+  link     String
+  gifts    Gift[]
+}
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}

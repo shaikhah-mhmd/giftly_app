@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'occasion.dart';
 import 'profile.dart';
 import 'recommendation.dart';
+import 'services/api_service.dart';
+import 'login_screen.dart';
 void main(){
     runApp(MyApp());
 }
   class MyApp extends StatelessWidget{
-    Widget build(BuildContext context){
-            return MaterialApp(
-                    home:MainScreen(),
+Widget build(BuildContext context){
+return MaterialApp(
+                    home: LoginScreen(),
                     debugShowCheckedModeBanner: false,
             );
     }
@@ -27,7 +29,7 @@ final TextEditingController ageController =
 
 final TextEditingController budgetController =
     TextEditingController();
-
+String? selectedOccasion;
 List<Widget> get _pages => [
   _buildHomePage(),
   OccasionScreen(), 
@@ -178,15 +180,16 @@ Widget _buildHomePage() {
                       ),
                     ),
                       
-                     hint: Text("What is your occasion?"
-                     ),
-                    items: ["Birthday", "Graduation", "Wedding"]
-                        .map((e) => DropdownMenuItem(
-                              value: e,
-                              child: Text(e),
-                            ))
-                        .toList(),
-                    onChanged: (value) {},
+                    hint: Text("What are their interests?"),
+value: selectedOccasion,
+items: ["Tech", "Home", "Games", "Fitness"]
+    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+    .toList(),
+                    onChanged: (value) {
+                        setState(() {
+                           selectedOccasion = value;
+                      });
+                          },
                     
                   ),
           ],
@@ -199,13 +202,25 @@ Widget _buildHomePage() {
                     child:SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {
-                       Navigator.push(
-                       context,
-                       MaterialPageRoute(
-                       builder: (context) => RecommendationScreen(),
-                                ),
-                              );
+                   onPressed: () async {
+  if (nameController.text.isNotEmpty &&
+      ageController.text.isNotEmpty &&
+      selectedOccasion != null) {
+    await ApiService.addRecipient(
+      nameController.text,
+      ageController.text,
+      selectedOccasion!,
+    );
+  }
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => RecommendationScreen(
+        budget: budgetController.text.isEmpty ? null : budgetController.text,
+        category: selectedOccasion,
+      ),
+    ),
+  );
 },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.pink.shade50,
