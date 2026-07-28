@@ -1,17 +1,18 @@
-# giftly_app
+# Giftly 🎁
 
-A new Flutter project.
+## 💡 the idea behind the app  
+people struggle with finding the perfect and suitable gift for their loved ones ,so here comes this app to help the user pick there gift without exhausting and strrugle .
 
-## Getting Started
+this mobile application that helps you to choose the suitable gifts to your loved ones based on their age,interests,and the users budget.
 
-This project is a starting point for a Flutter application.
+## ✨Features
+- 🎁Personalized gift recommendations
+- 🎂Occasion based gift suggestion
+- 💰Budget-friendly options
+- 🗓️Reminders for upcoming occasions
+- ❤️Save favorite gift ideas for later
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Tech Stack 
+- flutter
+- Dart
+- Firebase (currently in progress)
